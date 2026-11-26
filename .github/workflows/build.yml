@@ -1,0 +1,26 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Nativefier
+        run: npm install -g nativefier
+
+      - name: Build EXE App
+        run: |
+          nativefier --name "Humas Command Center" --platform windows --arch x64 --electron-version "25.9.8" "https://script.google.com/macros/s/AKfycbz5KN39_ML9T8bULzIrZ1zt99NrZAM3KO7cELfo4JqOFRlz3vRwL3oDmqkHu-kGBEDf/exec"
+
+      - name: Upload Hasil Build
+        uses: actions/upload-artifact@v4
+        with:
+          name: Humas-Command-Center-Windows
+          path: Humas Command Center-win32-x64/
